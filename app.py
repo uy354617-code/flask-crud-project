@@ -17,7 +17,13 @@ app.config["SECRET_KEY"] = os.environ.get(
 database_url = os.environ.get("DATABASE_URL")
 
 if database_url:
-    database_url = database_url.replace("postgres://", "postgresql://", 1)
+    database_url = database_url.replace(
+        "postgres://", "postgresql+psycopg2://", 1
+    )
+
+    database_url = database_url.replace(
+        "postgresql://", "postgresql+psycopg2://", 1
+    )
 else:
     database_url = "sqlite:///crud.db"
 
